@@ -24,7 +24,7 @@ Claude Code automatically reads a file named `CLAUDE.md` from your project root 
 
 ```bash
 # from inside your project
-curl -O https://raw.githubusercontent.com/<your-fork>/CLAUDE_MD/main/CLAUDE.md
+curl -O https://raw.githubusercontent.com/<your-username>/Claude-Code-CLAUDE.md/main/CLAUDE.md
 # or just copy the file in by hand
 ```
 
