@@ -255,6 +255,7 @@ For restart commands requiring elevated privileges:
 - Never silently delete, overwrite, migrate, or reset user data.
 - Preserve existing work when modifying a repository.
 - Do not overwrite unrelated user changes.
+- Never run `npx skills`, fetch skills from skills.sh, or install third-party skills, plugins, or MCP servers without my explicit approval. Show me the source repo and any scripts first.
 
 ---
 
