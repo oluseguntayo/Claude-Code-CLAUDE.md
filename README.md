@@ -1,6 +1,6 @@
 # CLAUDE.md — a working contract for coding agents
 
-This repo is a single file: [`CLAUDE.md`](./CLAUDE.md). It is the instruction set I give Claude Code (and any other coding agent) at the start of every session. It tells the agent how to think, when to write code instead of guessing, what "done" means, and how to talk to me.
+The core of this repo is [`CLAUDE.md`](./CLAUDE.md), with longer guidance in [`docs/`](./docs) that the agent reads only when it needs it. `CLAUDE.md` is the instruction set I give Claude Code (and any other coding agent) at the start of every session. It tells the agent how to think, when to write code instead of guessing, what "done" means, and how to talk to me.
 
 It is opinionated on purpose. Most of the ideas come from [Andrej Karpathy](https://x.com/karpathy) and [Garry Tan](https://x.com/garrytan). The fan-out + harsh critic loop is adapted from [Matt Shumer](https://x.com/mattshumer_), who runs it to replicate games (independent builder sub-agents per unit, a separate harsh critic judging blind side by side, loop until perfect); here it is generalized to any work. The self-rating rule (score your own work, loop until proud) comes from a [Nick Stinemates](https://x.com/nickstinemates) tweet. Some are mine.
 
@@ -28,7 +28,23 @@ curl -O https://raw.githubusercontent.com/<your-fork>/CLAUDE_MD/main/CLAUDE.md
 # or just copy the file in by hand
 ```
 
-That is it. Start `claude` in that directory and the rules are live.
+Then install the detailed guidance. `CLAUDE.md` points to these files at `~/.claude/docs/`, so they need to be there whether you install `CLAUDE.md` globally or per project. From a clone of this repo:
+
+```bash
+# macOS, Linux, Git Bash
+mkdir -p ~/.claude/docs
+cp docs/*.md ~/.claude/docs/
+```
+
+```powershell
+# Windows PowerShell
+New-Item -ItemType Directory -Force "$HOME\.claude\docs" | Out-Null
+Copy-Item docs\*.md "$HOME\.claude\docs\"
+```
+
+This overwrites files with the same names. The installed files are copies: if you edit them in `~/.claude/docs/`, copy the changes back to `docs/` and commit them.
+
+That is it. Start `claude` in your project and the rules are live.
 
 ### OpenAI Codex CLI, Cursor, Gemini CLI, and the rest
 
