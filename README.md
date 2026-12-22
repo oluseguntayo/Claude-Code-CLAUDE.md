@@ -75,18 +75,29 @@ If your tool does not follow symlinks, just copy the file and rename it. The rul
 
 ## Make it yours (replace my name)
 
-The file refers to me by name in several places ("impress Julien", "ask Julien", "tell Julien what to restart"). The agent uses that name as the human it answers to. Swap it for yours:
+`CLAUDE.md` and some of the `docs/` files refer to me by name ("ask Olusegun", "How Olusegun wants to be talked to"). The agent uses that name as the human it answers to. Swap it for yours, from the root of your clone:
 
 ```bash
 # macOS
-sed -i '' 's/Julien/YOUR_NAME/g' CLAUDE.md
+sed -i '' 's/Olusegun/YOUR_NAME/g' CLAUDE.md docs/*.md
 
-# Linux
-sed -i 's/Julien/YOUR_NAME/g' CLAUDE.md
+# Linux, Git Bash
+sed -i 's/Olusegun/YOUR_NAME/g' CLAUDE.md docs/*.md
 ```
+
+```powershell
+# Windows PowerShell
+Get-Item CLAUDE.md, docs\*.md | ForEach-Object {
+  $text = [IO.File]::ReadAllText($_.FullName)
+  [IO.File]::WriteAllText($_.FullName, $text.Replace('Olusegun', 'YOUR_NAME'))
+}
+```
+
+If you already installed the files, copy them to `~/.claude/` again so the agent sees your name.
 
 While you are in there, decide what else to change:
 
-- **`food_vision/classifier.py:47`** in the talk-style section is just an example. Leave it; it only shows the format the agent should use when pointing at code.
-- **The LLM-access rule** ("route through local Claude Code, never an external API") is specific to my setup. If you call the Anthropic or OpenAI API directly, delete that whole block or invert it.
-- **The gstack / skills references** assume you have Garry Tan's [gstack](https://github.com/garrytan/gstack) installed. If you do not, the "check for skills" rule still works, it just has fewer skills to find.
+- **The LLM-access rule** tells the agent to follow whatever provider each project already uses. If you always want one provider or model, say so there.
+- **The commit and push rule** lets the agent commit finished work but not push unless you ask. Loosen or tighten it to match how you work.
+- **The third-party tooling rule** (under Safety) makes the agent get your approval before it installs skills, plugins, or MCP servers. I recommend keeping it.
+- **The "read on demand" list** at the end of `CLAUDE.md` says when to read each `docs/` file. If you delete or rename one, update its entry.
